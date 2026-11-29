@@ -113,9 +113,7 @@ function listing(kind){let list=items.filter(x=>kind==='all'?x.kind!=='sport':x.
 function account(){return `<h1 class="page-title">Minha conta</h1><div class="panel"><h2>UltraPlay Essencial</h2><p class="muted" style="margin:0">Plano mensal — demonstração</p><div class="price">R$ 19,90 <small style="font-size:13px;color:#aaa">/ mês</small></div><p class="muted" style="margin:0 0 15px">Preço ilustrativo. A cobrança recorrente ainda não está conectada.</p><button class="primary" onclick="alert('A integração de pagamentos será feita depois da configuração da empresa e do serviço de cobrança.')">Conhecer assinatura</button></div><div class="panel"><h3>Entrar na sua conta</h3><label>E-mail</label><input class="field" type="email" placeholder="seuemail@exemplo.com"><label>Senha</label><input class="field" type="password" placeholder="Sua senha"><button class="secondary" onclick="alert('O login real será conectado ao banco de dados na próxima etapa.')">Entrar (demonstração)</button></div><p class="muted">Login, pagamentos e sincronização entre dispositivos ainda não estão ativos.</p>`}
 function render(){let root=document.getElementById('app');root.innerHTML=page==='home'?home():page==='movies'?listing('all'):page==='sports'?listing('sport'):page==='saved'?savedPage():account()}
 function savedPage(){let list=items.filter(x=>saved.includes(x.id));return `<h1 class="page-title">Minha lista</h1>${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">♡<p>Você ainda não salvou títulos.</p>Toque em um conteúdo e adicione à sua lista.</div>'}`}
-function go(p,el){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-function details(id){
- 
+function go(p,el){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()} 
 let activeHls = null;
 
 function details(id){
