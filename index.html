@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="UltraPlay — entretenimento em um só lugar.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>UltraPlay</title>
+<style>
+:root{--bg:#090b10;--panel:#171b25;--muted:#a8adba;--red:#e50914;--line:#292e3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif;padding-bottom:82px}
+header{height:62px;display:flex;align-items:center;padding:0 17px;position:sticky;top:0;background:#090b10ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #ffffff0b}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo b{color:var(--red)}.spacer{flex:1}
+button{font:inherit;cursor:pointer}.iconbtn{background:none;color:white;border:0;font-size:21px;padding:9px}
+main{max-width:900px;margin:auto}.hero{margin:15px;border-radius:18px;min-height:340px;padding:22px;display:flex;align-items:end;background:linear-gradient(0deg,#10131df2 0%,#10131d66 55%,#172b43 100%);position:relative;overflow:hidden}
+.hero:before{content:"▶";position:absolute;right:8%;top:12%;font-size:150px;color:#ffffff12;font-weight:bold}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#ffb6ba;font-weight:bold}.hero h1{font-size:31px;margin:9px 0}.hero p{color:#d1d5df;line-height:1.45;max-width:440px;font-size:14px}
+.primary{background:var(--red);border:0;color:white;border-radius:8px;padding:12px 17px;font-weight:bold}.secondary{background:#ffffff18;border:1px solid #ffffff22;color:white;border-radius:8px;padding:11px 14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.section{padding:7px 15px 12px}.section h2{font-size:18px;margin:10px 2px 13px}.rail{display:flex;gap:11px;overflow-x:auto;padding:0 2px 7px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 128px;min-height:174px;border-radius:12px;padding:10px;display:flex;align-items:end;position:relative;overflow:hidden;background:linear-gradient(145deg,#34516e,#151b29);border:1px solid #ffffff12}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080a10dd,transparent 75%)}
+.card span{position:relative;font-size:13px;font-weight:bold;line-height:1.2}.card small{display:block;color:#d0d4df;font-size:9px;margin-top:5px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 15px}.grid .card{width:100%;height:210px}
+.chips{display:flex;gap:8px;overflow:auto;padding:0 15px 14px}.chip{border:1px solid var(--line);background:var(--panel);color:#ddd;border-radius:30px;padding:8px 13px;white-space:nowrap}.chip.active{background:#fff;color:#111}
+.page-title{font-size:25px;margin:19px 16px 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5;margin:0 16px 17px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10131bf5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:6}
+nav button{border:0;background:none;color:#aeb3c0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px}nav button strong{font-size:20px;font-weight:normal}nav button.active{color:white}nav button.active strong{color:var(--red)}
+.panel{margin:15px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.panel h2{margin:0 0 8px}.price{font-size:29px;color:#ff555d;font-weight:800;margin:12px 0}.field{width:100%;padding:13px;background:#0d1017;color:white;border:1px solid var(--line);border-radius:9px;margin:7px 0 13px}
+.notice{margin:15px;padding:12px;border-radius:10px;background:#2a2114;color:#f4d6a0;font-size:12px;line-height:1.45}
+.overlay{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:end}.sheet{background:#171b25;border-radius:20px 20px 0 0;padding:23px;width:100%;max-height:80vh;overflow:auto}.sheet h2{margin-top:4px}.close{float:right;background:none;border:0;color:white;font-size:24px}
+.empty{padding:35px 20px;text-align:center;color:var(--muted)}
+@media(min-width:650px){.hero{min-height:390px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .card{height:230px}}
+</style>
+</head>
+<body>
+<header><div class="logo">ULTRA<b>PLAY</b></div><div class="spacer"></div><button class="iconbtn" onclick="showSearch()" aria-label="Buscar">⌕</button></header>
+<main id="app"></main>
+<nav>
+<button class="active" data-page="home" onclick="go('home',this)"><strong>⌂</strong>Início</button>
+<button data-page="movies" onclick="go('movies',this)"><strong>▣</strong>Filmes</button>
+<button data-page="sports" onclick="go('sports',this)"><strong>⚽</strong>Esportes</button>
+<button data-page="saved" onclick="go('saved',this)"><strong>♡</strong>Minha lista</button>
+<button data-page="account" onclick="go('account',this)"><strong>☻</strong>Conta</button>
+</nav>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<script>
+const items=[
+ {id:1,title:'Operação Noturna',type:'AÇÃO',kind:'movie',desc:'Uma missão de alto risco começa depois do anoitecer.',colors:['#652b3b','#171522']},
+ {id:2,title:'Última Fronteira',type:'AVENTURA',kind:'movie',desc:'Uma equipe enfrenta o desconhecido em uma jornada extraordinária.',colors:['#345b52','#142321']},
+ {id:3,title:'Código Vermelho',type:'SUSPENSE',kind:'series',desc:'Um segredo ameaça mudar tudo o que parecia conhecido.',colors:['#702b2b','#20151a']},
+ {id:4,title:'Riso em Dobro',type:'COMÉDIA',kind:'movie',desc:'Confusões inesperadas para rir do começo ao fim.',colors:['#8b642a','#302016']},
+ {id:5,title:'Central do Esporte',type:'PROGRAMA ESPORTIVO',kind:'sport',desc:'Notícias, análises e entrevistas do mundo esportivo.',colors:['#14532d','#10251a']},
+ {id:6,title:'Arena ao Vivo',type:'EVENTOS LICENCIADOS',kind:'sport',desc:'Eventos ao vivo quando houver direitos de transmissão contratados.',colors:['#1d4e89','#101d32']},
+ {id:7,title:'Além do Horizonte',type:'SÉRIE • DRAMA',kind:'series',desc:'Uma jornada inesperada muda o destino de uma pequena cidade.',colors:['#243b55','#141e30']}
+];
+let saved=JSON.parse(localStorage.getItem('up_saved')||'[]'), page='home';
+function art(item){return `linear-gradient(145deg,${item.colors[0]},${item.colors[1]})`}
+function card(item){return `<div class="card" role="button" tabindex="0" style="background:${art(item)}" onclick="details(${item.id})"><span>${item.title}<small>${item.type}</small></span></div>`}
+function rail(title,list){return `<section class="section"><h2>${title}</h2><div class="rail">${list.map(card).join('')}</div></section>`}
+function home(){return `<section class="hero"><div><div class="eyebrow">DESTAQUE ULTRAPLAY</div><h1>Além do Horizonte</h1><p>Uma jornada inesperada muda o destino de uma pequena cidade.</p><div class="actions"><button class="primary" onclick="details(7)">▶ Ver detalhes</button><button class="secondary" onclick="toggleSave(7)">＋ Minha lista</button></div></div></section>${rail('Continue explorando',items.slice(0,4))}${rail('Esportes em destaque',items.filter(x=>x.kind==='sport'))}${rail('Séries para maratonar',items.filter(x=>x.kind==='series'))}<div class="notice">Catálogo demonstrativo. Os títulos são fictícios e não possuem vídeos associados. Conteúdos reais só serão publicados com autorização de exibição.</div>`}
+function listing(kind){let list=items.filter(x=>kind==='all'?x.kind!=='sport':x.kind===kind);return `<h1 class="page-title">${kind==='sport'?'Esportes':'Filmes e séries'}</h1><p class="muted">${kind==='sport'?'Eventos ao vivo somente com direitos de transmissão contratados.':'Explore o catálogo demonstrativo do UltraPlay.'}</p><div class="grid">${list.map(card).join('')}</div>`}
+function account(){return `<h1 class="page-title">Minha conta</h1><div class="panel"><h2>UltraPlay Essencial</h2><p class="muted" style="margin:0">Plano mensal — demonstração</p><div class="price">R$ 19,90 <small style="font-size:13px;color:#aaa">/ mês</small></div><p class="muted" style="margin:0 0 15px">Preço ilustrativo. A cobrança recorrente ainda não está conectada.</p><button class="primary" onclick="alert('A integração de pagamentos será feita depois da configuração da empresa e do serviço de cobrança.')">Conhecer assinatura</button></div><div class="panel"><h3>Entrar na sua conta</h3><label>E-mail</label><input class="field" type="email" placeholder="seuemail@exemplo.com"><label>Senha</label><input class="field" type="password" placeholder="Sua senha"><button class="secondary" onclick="alert('O login real será conectado ao banco de dados na próxima etapa.')">Entrar (demonstração)</button></div><p class="muted">Login, pagamentos e sincronização entre dispositivos ainda não estão ativos.</p>`}
+function render(){let root=document.getElementById('app');root.innerHTML=page==='home'?home():page==='movies'?listing('all'):page==='sports'?listing('sport'):page==='saved'?savedPage():account()}
+function savedPage(){let list=items.filter(x=>saved.includes(x.id));return `<h1 class="page-title">Minha lista</h1>${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">♡<p>Você ainda não salvou títulos.</p>Toque em um conteúdo e adicione à sua lista.</div>'}`}
+function go(p,el){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+function details(id){let x=items.find(i=>i.id===id);document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeSheet()">×</button><div class="eyebrow">${x.type}</div><h2>${x.title}</h2><p style="color:#c4c8d2;line-height:1.5">${x.desc}</p><p style="font-size:12px;color:#aaa">A reprodução será habilitada quando uma fonte de vídeo licenciada for cadastrada.</p><div class="actions"><button class="primary" onclick="alert('Player será integrado após contratar uma fonte autorizada.');closeSheet()">▶ Assistir</button><button class="secondary" onclick="toggleSave(${id});details(${id})">${saved.includes(id)?'✓ Na minha lista':'＋ Minha lista'}</button></div>`;document.getElementById('overlay').style.display='flex'}
+function closeSheet(){document.getElementById('overlay').style.display='none'}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('up_saved',JSON.stringify(saved));render()}
+function showSearch(){document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeSheet()">×</button><h2>Buscar conteúdo</h2><input class="field" id="search" placeholder="Digite um título..." oninput="searchItems(this.value)" autofocus><div id="results"></div>`;document.getElementById('overlay').style.display='flex';setTimeout(()=>document.getElementById('search').focus(),100)}
+function searchItems(q){let found=items.filter(x=>x.title.toLowerCase().includes(q.toLowerCase()));document.getElementById('results').innerHTML=found.length?found.map(x=>`<p style="padding:10px;border-bottom:1px solid #333" onclick="closeSheet();details(${x.id})">${x.title} <small style="color:#aaa"> · ${x.type}</small></p>`).join(''):'<p style="color:#aaa">Nenhum título encontrado.</p>'}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
