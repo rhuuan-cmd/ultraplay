@@ -21,3 +21,8 @@ Se enviar os arquivos pelo site do GitHub no celular for difícil, podemos fazer
 
 ## Importante
 Este protótipo não possui login real, servidor, pagamentos, anúncios, vídeos ou transmissões. Os títulos são fictícios. Para publicar filmes, séries e esportes, contrate direitos de exibição e fontes licenciadas. Não coloque senhas, dados de cartão ou chaves privadas em arquivos públicos.
+
+
+## Player de demonstração
+A versão atual inclui o curta Big Buck Bunny para testar o player HTML5. O filme é disponibilizado sob licença Creative Commons Atribuição 3.0 (CC BY 3.0); mantenha o crédito e os créditos finais do filme. Consulte https://peach.blender.org/about/ e https://creativecommons.org/licenses/by/3.0/.
+Os demais títulos do catálogo continuam sendo exemplos fictícios, sem vídeos associados. Não adicione filmes, séries, canais ou esportes sem obter os direitos de exibição apropriados.
