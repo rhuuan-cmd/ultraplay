@@ -53,9 +53,9 @@ const items=[
  {id:5,title:'Central do Esporte',type:'PROGRAMA ESPORTIVO',kind:'sport',desc:'Notícias, análises e entrevistas do mundo esportivo.',colors:['#14532d','#10251a']},
  {id:6,title:'Arena ao Vivo',type:'EVENTOS LICENCIADOS',kind:'sport',desc:'Eventos ao vivo quando houver direitos de transmissão contratados.',colors:['#1d4e89','#101d32']},
  {id:7,title:'Além do Horizonte',type:'SÉRIE • DRAMA',kind:'series',desc:'Uma jornada inesperada muda o destino de uma pequena cidade.',colors:['#243b55','#141e30']},
- {id:8,title:'Big Buck Bunny',type:'CURTA • ANIMAÇÃO • CC BY 3.0',kind:'demo',desc:'Curta-metragem aberto da Blender Foundation, incluído para testar o player da UltraPlay.',colors:['#4b7844','#15251b'],video:'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'}
+ {id:8,title:'Big Buck Bunny',type:'CURTA • ANIMAÇÃO • CC BY 3.0',kind:'demo',desc:'Curta-metragem aberto da Blender Foundation, incluído para testar o player da UltraPlay.',colors:['#4b7844','#15251b'],video:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
 ];
-let saved=JSON.parse(localStorage.getItem('up_saved')||'[]'), page='home';
+ saved=JSON.parse(localStorage.getItem('up_saved')||'[]'), page='home';
 function art(item){return `linear-gradient(145deg,${item.colors[0]},${item.colors[1]})`}
 function card(item){return `<div class="card" role="button" tabindex="0" style="background:${art(item)}" onclick="details(${item.id})"><span>${item.title}<small>${item.type}</small></span></div>`}
 function rail(title,list){return `<section class="section"><h2>${title}</h2><div class="rail">${list.map(card).join('')}</div></section>`}
