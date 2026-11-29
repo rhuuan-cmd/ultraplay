@@ -29,7 +29,57 @@ nav button{border:0;background:none;color:#aeb3c0;font-size:10px;display:flex;fl
 .notice{margin:15px;padding:12px;border-radius:10px;background:#2a2114;color:#f4d6a0;font-size:12px;line-height:1.45}
 .overlay{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:end}.sheet{background:#171b25;border-radius:20px 20px 0 0;padding:23px;width:100%;max-height:80vh;overflow:auto}.sheet h2{margin-top:4px}.close{float:right;background:none;border:0;color:white;font-size:24px}
 .empty{padding:35px 20px;text-align:center;color:var(--muted)}
-@media(min-width:650px){.hero{min-height:390px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .card{height:230px}}
+@media(min-width:650px){.hero{min-height:390px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .card{height:230px}} 
+.watch-page{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#050609;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ overflow:auto;
+}
+.watch-top{
+ display:flex;
+ align-items:center;
+ padding:16px;
+ gap:15px;
+}
+.watch-back{
+ background:#222;
+ color:white;
+ border:0;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ font-size:23px;
+}
+.watch-video{
+ width:100%;
+ max-height:65vh;
+ background:#000;
+ object-fit:contain;
+}
+.watch-info{padding:20px}
+.watch-info h2{font-size:23px}
+.watch-info p{color:#a8adba;line-height:1.5}
+.watch-controls{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+.watch-controls button{
+ background:#e50914;
+ border:0;
+ color:white;
+ border-radius:8px;
+ padding:12px 18px;
+}
+.watch-controls input{max-width:130px}
+ 
 </style>
 </head>
 <body>
