@@ -216,9 +216,6 @@ function exitPlayer(){
  const video=document.getElementById('mainVideo');
  if(video) video.pause();
  render();
-                      }
-  
-}
 function closeSheet(){document.getElementById('overlay').style.display='none'}
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('up_saved',JSON.stringify(saved));render()}
 function showSearch(){document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeSheet()">×</button><h2>Buscar conteúdo</h2><input class="field" id="search" placeholder="Digite um título..." oninput="searchItems(this.value)" autofocus><div id="results"></div>`;document.getElementById('overlay').style.display='flex';setTimeout(()=>document.getElementById('search').focus(),100)}
