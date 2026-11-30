@@ -194,6 +194,7 @@ function showDetails(id){
  const x = items.find(i=>i.id===id);
  if(!x) return;
 
+ currentDetailId = id;
  previousPage = page;
 
  const root = document.getElementById('app');
@@ -376,11 +377,16 @@ function exitPlayer(){
  const video=document.getElementById('mainVideo');
  if(video) video.pause();
 
- page=previousPage;
+ if(currentDetailId !== null){
+ showDetails(currentDetailId);
+ return;
+}
 
- document.querySelectorAll('nav button').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===page);
- });
+page=previousPage;
+
+document.querySelectorAll('nav button').forEach(b=>{
+ b.classList.toggle('active',b.dataset.page===page);
+});
 
  render();
 }
