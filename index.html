@@ -118,9 +118,7 @@ function savedPage(){let list=items.filter(x=>saved.includes(x.id));return `<h1 
 function go(p,el){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()} 
 let activeHls = null;
 
-function details(id){
- const x = items.find(i=>i.id===id);
- if(!x) return;
+function togglePlayback(){
 
 
 function details(id){
