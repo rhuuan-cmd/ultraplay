@@ -189,7 +189,60 @@ function savedPage(){let list=items.filter(x=>saved.includes(x.id));return `<h1 
 function go(p,el){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()} 
 
 let activeHls = null;
+function showDetails(id){
+ const x = items.find(i=>i.id===id);
+ if(!x) return;
 
+ previousPage = page;
+
+ const root = document.getElementById('app');
+
+ root.innerHTML = `
+ <section style="min-height:100vh;background:#090b10;color:white">
+
+  <div style="
+   min-height:390px;
+   padding:20px;
+   display:flex;
+   flex-direction:column;
+   justify-content:space-between;
+   background:
+    linear-gradient(0deg,#090b10 0%,transparent 100%),
+    ${x.image ? `url('${x.image}')` : art(x)};
+   background-size:cover;
+   background-position:center;
+  ">
+
+   <button class="secondary"
+    style="width:45px;border-radius:50%"
+    onclick="render()">‹</button>
+
+   <div>
+    <div class="eyebrow">${x.type}</div>
+    <h1 style="font-size:32px;margin:10px 0">${x.title}</h1>
+
+    <button class="primary"
+     onclick="details(${x.id})">
+     ▶ Assistir agora
+    </button>
+   </div>
+  </div>
+
+  <div style="padding:20px">
+   <h2>Sobre este conteúdo</h2>
+   <p style="color:#b8bdc9;line-height:1.6">${x.desc}</p>
+
+   <button class="secondary"
+    onclick="toggleSave(${x.id});showDetails(${x.id})">
+    ${saved.includes(x.id)?'✓ Na minha lista':'＋ Minha lista'}
+   </button>
+
+   <p style="color:#777;font-size:12px;margin-top:25px">
+    UltraPlay • Entretenimento
+   </p>
+  </div>
+ </section>`;
+}
 function details(id){
  const x = items.find(i=>i.id===id);
  if(!x) return;
