@@ -137,6 +137,7 @@ const items=[
  let saved = JSON.parse(localStorage.getItem('up_saved') || '[]');
 let page = 'home';
 let previousPage = 'home';
+let currentDetailId = null;
 function art(item){return `linear-gradient(145deg,${item.colors[0]},${item.colors[1]})`}
 function card(item){
  return `
