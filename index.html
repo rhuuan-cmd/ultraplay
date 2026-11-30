@@ -394,7 +394,7 @@ document.querySelectorAll('nav button').forEach(b=>{
 function closeSheet(){document.getElementById('overlay').style.display='none'}
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('up_saved',JSON.stringify(saved));render()}
 function showSearch(){document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeSheet()">×</button><h2>Buscar conteúdo</h2><input class="field" id="search" placeholder="Digite um título..." oninput="searchItems(this.value)" autofocus><div id="results"></div>`;document.getElementById('overlay').style.display='flex';setTimeout(()=>document.getElementById('search').focus(),100)}
-function searchItems(q){let found=items.filter(x=>x.title.toLowerCase().includes(q.toLowerCase()));document.getElementById('results').innerHTML=found.length?found.map(x=>`<p style="padding:10px;border-bottom:1px solid #333" onclick="closeSheet();details(${x.id})">${x.title} <small style="color:#aaa"> · ${x.type}</small></p>`).join(''):'<p style="color:#aaa">Nenhum título encontrado.</p>'}
+function searchItems(q){let found=items.filter(x=>x.title.toLowerCase().includes(q.toLowerCase()));document.getElementById('results').innerHTML=found.length?found.map(x=>`<p style="padding:10px;border-bottom:1px solid #333" onclick="closeSheet();showDetails(${x.id})"">${x.title} <small style="color:#aaa"> · ${x.type}</small></p>`).join(''):'<p style="color:#aaa">Nenhum título encontrado.</p>'}
 render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
