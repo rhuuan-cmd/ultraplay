@@ -108,8 +108,21 @@ const items=[
 let page = 'home';
 let previousPage = 'home';
 function art(item){return `linear-gradient(145deg,${item.colors[0]},${item.colors[1]})`}
-function card(item){return `<div class="card" role="button" tabindex="0" style="background:${art(item)}" onclick="details(${item.id})"><span>${item.title}<small>${item.type}</small></span></div>`}
-function rail(title,list){return `<section class="section"><h2>${title}</h2><div class="rail">${list.map(card).join('')}</div></section>`}
+function card(item){
+ return `
+ <div class="card" role="button" tabindex="0"
+  style="background-image:
+  linear-gradient(0deg,#080a10 0%,transparent 75%),
+  ${item.image ? `url('${item.image}')` : art(item)};
+  background-size:cover;
+  background-position:center;"
+  onclick="details(${item.id})">
+  <span>${item.title}
+   <small>${item.type}</small>
+  </span>
+ </div>`;
+}
+ function rail(title,list){return `<section class="section"><h2>${title}</h2><div class="rail">${list.map(card).join('')}</div></section>`}
 function home(){
  return `
  <section class="hero">
