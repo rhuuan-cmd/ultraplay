@@ -122,11 +122,16 @@ function details(id){
  const x = items.find(i=>i.id===id);
  if(!x) return;
 
+
+function details(id){
+ const x = items.find(i=>i.id===id);
+ if(!x) return;
+
  closeSheet();
 
-previousPage = page;
+ previousPage = page;
 
-const root = document.getElementById('app');
+ const root = document.getElementById('app');
 
  root.innerHTML = `
  <section class="watch-page">
@@ -135,7 +140,7 @@ const root = document.getElementById('app');
    <strong>ULTRA<span style="color:#e50914">PLAY</span></strong>
   </div>
 
-<video id="mainVideo" class="watch-video"
+  <video id="mainVideo" class="watch-video"
    controls playsinline preload="metadata"></video>
 
   <div class="watch-info">
@@ -169,10 +174,45 @@ const root = document.getElementById('app');
 
  const video = document.getElementById('mainVideo');
  const status = document.getElementById('videoStatus');
+ const progressKey = 'up_progress_' + id;
+ let lastSaved = 0;
+
+ // Recupera o ponto onde o vídeo parou
+ video.addEventListener('loadedmetadata',()=>{
+  const savedTime = Number(localStorage.getItem(progressKey) || 0);
+
+  if(savedTime > 0 && savedTime < video.duration - 5){
+   video.currentTime = savedTime;
+   status.textContent = 'Continuando de onde você parou.';
+  }else{
+   status.textContent = 'Vídeo pronto para reproduzir.';
+  }
+ });
+
+ // Salva o progresso durante a reprodução
+ video.addEventListener('timeupdate',()=>{
+  if(video.currentTime - lastSaved >= 5){
+   localStorage.setItem(progressKey, video.currentTime);
+   lastSaved = video.currentTime;
+  }
+ });
+
+ // Salva também quando pausar
+ video.addEventListener('pause',()=>{
+  if(video.currentTime > 0 && !video.ended){
+   localStorage.setItem(progressKey, video.currentTime);
+  }
+ });
+
+ // Apaga o progresso quando terminar
+ video.addEventListener('ended',()=>{
+  localStorage.removeItem(progressKey);
+ });
 
  video.addEventListener('playing',()=>{
   status.textContent='Reproduzindo';
  });
+
  video.addEventListener('error',()=>{
   status.textContent='Erro ao carregar o vídeo.';
  });
@@ -190,6 +230,7 @@ const root = document.getElementById('app');
   status.textContent='Seu navegador não suporta este formato.';
  }
 }
+
 
 function togglePlayback(){
  const video=document.getElementById('mainVideo');
