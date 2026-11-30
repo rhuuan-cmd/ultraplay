@@ -104,7 +104,9 @@ const items=[
  {id:7,title:'Além do Horizonte',type:'SÉRIE • DRAMA',kind:'series',desc:'Uma jornada inesperada muda o destino de uma pequena cidade.',colors:['#243b55','#141e30']},
  {id:8,title:'Big Buck Bunny',type:'CURTA • ANIMAÇÃO • CC BY 3.0',kind:'demo',desc:'Curta-metragem aberto da Blender Foundation, incluído para testar o player da UltraPlay.',colors:['#4b7844','#15251b'],video:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
 ];
- saved=JSON.parse(localStorage.getItem('up_saved')||'[]'), page='home';
+ let saved = JSON.parse(localStorage.getItem('up_saved') || '[]');
+let page = 'home';
+let previousPage = 'home';
 function art(item){return `linear-gradient(145deg,${item.colors[0]},${item.colors[1]})`}
 function card(item){return `<div class="card" role="button" tabindex="0" style="background:${art(item)}" onclick="details(${item.id})"><span>${item.title}<small>${item.type}</small></span></div>`}
 function rail(title,list){return `<section class="section"><h2>${title}</h2><div class="rail">${list.map(card).join('')}</div></section>`}
