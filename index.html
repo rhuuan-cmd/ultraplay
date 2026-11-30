@@ -124,7 +124,9 @@ function details(id){
 
  closeSheet();
 
- const root = document.getElementById('app');
+previousPage = page;
+
+const root = document.getElementById('app');
 
  root.innerHTML = `
  <section class="watch-page">
@@ -213,9 +215,17 @@ function exitPlayer(){
   activeHls.destroy();
   activeHls=null;
  }
+
  const video=document.getElementById('mainVideo');
  if(video) video.pause();
-  render();
+
+ page=previousPage;
+
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+
+ render();
 }
 
 function closeSheet(){document.getElementById('overlay').style.display='none'}
