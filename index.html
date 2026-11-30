@@ -230,14 +230,6 @@ function togglePlayback(){
         }
     
 
-
-function togglePlayback(){
- const video=document.getElementById('mainVideo');
- if(!video)return;
- if(video.paused) video.play().catch(()=>{});
- else video.pause();
-}
-
 function toggleFullscreen(){
  const video=document.getElementById('mainVideo');
  if(!video)return;
