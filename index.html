@@ -31,7 +31,23 @@ main{max-width:900px;margin:auto}.hero{margin:15px;border-radius:18px;min-height
 .eyebrow{font-size:10px;letter-spacing:2px;color:#ffb6ba;font-weight:bold}.hero h1{font-size:31px;margin:9px 0}.hero p{color:#d1d5df;line-height:1.45;max-width:440px;font-size:14px}
 .primary{background:var(--red);border:0;color:white;border-radius:8px;padding:12px 17px;font-weight:bold}.secondary{background:#ffffff18;border:1px solid #ffffff22;color:white;border-radius:8px;padding:11px 14px}
 .actions{display:flex;gap:9px;flex-wrap:wrap}.section{padding:7px 15px 12px}.section h2{font-size:18px;margin:10px 2px 13px}.rail{display:flex;gap:11px;overflow-x:auto;padding:0 2px 7px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 128px;min-height:174px;border-radius:12px;padding:10px;display:flex;align-items:end;position:relative;overflow:hidden;background:linear-gradient(145deg,#34516e,#151b29);border:1px solid #ffffff12}
+.card{
+ flex:0 0 145px;
+ min-height:205px;
+ border-radius:14px;
+ padding:12px;
+ display:flex;
+ align-items:end;
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#34516e,#151b29);
+ border:1px solid #ffffff18;
+ transition:transform .25s ease,border-color .25s ease;
+}
+.card:active{
+ transform:scale(1.04);
+ border-color:#e50914;
+}
 .card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080a10dd,transparent 75%)}
 .card span{position:relative;font-size:13px;font-weight:bold;line-height:1.2}.card small{display:block;color:#d0d4df;font-size:9px;margin-top:5px;letter-spacing:1px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 15px}.grid .card{width:100%;height:210px}
