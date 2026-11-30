@@ -116,17 +116,14 @@ function account(){return `<h1 class="page-title">Minha conta</h1><div class="pa
 function render(){let root=document.getElementById('app');root.innerHTML=page==='home'?home():page==='movies'?listing('all'):page==='sports'?listing('sport'):page==='saved'?savedPage():account()}
 function savedPage(){let list=items.filter(x=>saved.includes(x.id));return `<h1 class="page-title">Minha lista</h1>${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">♡<p>Você ainda não salvou títulos.</p>Toque em um conteúdo e adicione à sua lista.</div>'}`}
 function go(p,el){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()} 
+
 let activeHls = null;
-
-function togglePlayback(){
-
 
 function details(id){
  const x = items.find(i=>i.id===id);
  if(!x) return;
 
  closeSheet();
-
  previousPage = page;
 
  const root = document.getElementById('app');
@@ -175,7 +172,6 @@ function details(id){
  const progressKey = 'up_progress_' + id;
  let lastSaved = 0;
 
- // Recupera o ponto onde o vídeo parou
  video.addEventListener('loadedmetadata',()=>{
   const savedTime = Number(localStorage.getItem(progressKey) || 0);
 
@@ -187,7 +183,6 @@ function details(id){
   }
  });
 
- // Salva o progresso durante a reprodução
  video.addEventListener('timeupdate',()=>{
   if(video.currentTime - lastSaved >= 5){
    localStorage.setItem(progressKey, video.currentTime);
@@ -195,14 +190,12 @@ function details(id){
   }
  });
 
- // Salva também quando pausar
  video.addEventListener('pause',()=>{
   if(video.currentTime > 0 && !video.ended){
    localStorage.setItem(progressKey, video.currentTime);
   }
  });
 
- // Apaga o progresso quando terminar
  video.addEventListener('ended',()=>{
   localStorage.removeItem(progressKey);
  });
@@ -228,6 +221,14 @@ function details(id){
   status.textContent='Seu navegador não suporta este formato.';
  }
 }
+
+function togglePlayback(){
+ const video=document.getElementById('mainVideo');
+ if(!video)return;
+ if(video.paused) video.play().catch(()=>{});
+ else video.pause();
+        }
+    
 
 
 function togglePlayback(){
