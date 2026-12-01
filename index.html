@@ -406,18 +406,35 @@ function setVolume(value){
 function exitPlayer(){
 
  const video=document.getElementById('mainVideo');
- if(video) video.pause();
 
- if(currentDetailId !== null){
- showDetails(currentDetailId);
- return;
-}
+ if(video){
+  if(video.currentTime>0 && !video.ended && currentDetailId!==null){
+   localStorage.setItem(
+    'up_progress_'+currentDetailId,
+    video.currentTime
+   );
+  }
 
-page=previousPage;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+ }
 
-document.querySelectorAll('nav button').forEach(b=>{
- b.classList.toggle('active',b.dataset.page===page);
-});
+ if(activeHls){
+  activeHls.destroy();
+  activeHls=null;
+ }
+
+ if(currentDetailId!==null){
+  showDetails(currentDetailId);
+  return;
+ }
+
+ page=previousPage;
+
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
 
  render();
 }
