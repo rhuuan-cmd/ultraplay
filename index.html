@@ -380,7 +380,9 @@ if(activeHls){
  const progressKey = 'up_progress_' + id;
  let lastSaved = 0;
 
- video.addEventListener('error',()=>{
+ const savedTime = Number(localStorage.getItem(progressKey) || 0);
+
+video.addEventListener('error',()=>{
  const error=video.error;
 
  if(!error){
@@ -392,57 +394,49 @@ if(activeHls){
   case 1:
    status.textContent='Reprodução interrompida.';
    break;
-
   case 2:
    status.textContent='Falha na conexão. Verifique sua internet.';
    break;
-
   case 3:
    status.textContent='Erro ao decodificar o vídeo.';
    break;
-
   case 4:
    status.textContent='Formato ou endereço de vídeo não suportado.';
    break;
-
   default:
    status.textContent='Ocorreu um erro durante a reprodução.';
  }
 });
 
-  if(savedTime > 0 && savedTime < video.duration - 5){
-   video.currentTime = savedTime;
-   status.textContent = 'Continuando de onde você parou.';
-  }else{
-   status.textContent = 'Vídeo pronto para reproduzir.';
-  }
- });
+video.addEventListener('loadedmetadata',()=>{
+ if(savedTime>0 && savedTime<video.duration-5){
+  video.currentTime=savedTime;
+  status.textContent='Continuando de onde você parou.';
+ }else{
+  status.textContent='Vídeo pronto para reproduzir.';
+ }
+});
 
- video.addEventListener('timeupdate',()=>{
-  if(video.currentTime - lastSaved >= 5){
-   localStorage.setItem(progressKey, video.currentTime);
-   lastSaved = video.currentTime;
-  }
- });
+video.addEventListener('timeupdate',()=>{
+ if(video.currentTime-lastSaved>=5){
+  localStorage.setItem(progressKey,video.currentTime);
+  lastSaved=video.currentTime;
+ }
+});
 
- video.addEventListener('pause',()=>{
-  if(video.currentTime > 0 && !video.ended){
-   localStorage.setItem(progressKey, video.currentTime);
-  }
- });
+video.addEventListener('pause',()=>{
+ if(video.currentTime>0 && !video.ended){
+  localStorage.setItem(progressKey,video.currentTime);
+ }
+});
 
- video.addEventListener('ended',()=>{
-  localStorage.removeItem(progressKey);
- });
+video.addEventListener('ended',()=>{
+ localStorage.removeItem(progressKey);
+});
 
- video.addEventListener('playing',()=>{
-  status.textContent='Reproduzindo';
- });
-
- video.addEventListener('error',()=>{
-  status.textContent='Erro ao carregar o vídeo.';
- });
-
+video.addEventListener('playing',()=>{
+ status.textContent='Reproduzindo';
+});
  if(video.canPlayType('application/vnd.apple.mpegurl')){
   video.src=x.video;
  }else if(window.Hls && Hls.isSupported()){
