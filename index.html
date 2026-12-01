@@ -374,6 +374,7 @@ function togglePlayback(){
 
 function toggleFullscreen(){
  const video=document.getElementById('mainVideo');
+
  if(!video)return;
 
  if(document.fullscreenElement){
@@ -381,10 +382,17 @@ function toggleFullscreen(){
   return;
  }
 
+ if(video.webkitDisplayingFullscreen){
+  video.webkitExitFullscreen();
+  return;
+ }
+
  if(video.requestFullscreen){
   video.requestFullscreen().catch(()=>{
    if(video.webkitEnterFullscreen){
     video.webkitEnterFullscreen();
+   }else{
+    alert('Tela cheia não disponível neste navegador.');
    }
   });
  }else if(video.webkitEnterFullscreen){
@@ -392,16 +400,6 @@ function toggleFullscreen(){
  }else{
   alert('Tela cheia não disponível neste navegador.');
  }
-}
-
-function setVolume(value){
- const video=document.getElementById('mainVideo');
- if(!video)return;
-
- const volume=Math.max(0,Math.min(1,Number(value)));
-
- video.volume=volume;
- video.muted=volume===0;
 }
 function exitPlayer(){
 
