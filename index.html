@@ -51,8 +51,40 @@ main{max-width:900px;margin:auto}.hero{margin:15px;border-radius:18px;min-height
 .card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080a10dd,transparent 75%)}
 .card span{position:relative;font-size:13px;font-weight:bold;line-height:1.2}.card small{display:block;color:#d0d4df;font-size:9px;margin-top:5px;letter-spacing:1px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 15px}.grid .card{width:100%;height:210px}
-.chips{display:flex;gap:8px;overflow:auto;padding:0 15px 14px}.chip{border:1px solid var(--line);background:var(--panel);color:#ddd;border-radius:30px;padding:8px 13px;white-space:nowrap}.chip.active{background:#fff;color:#111}
-.page-title{font-size:25px;margin:19px 16px 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5;margin:0 16px 17px}
+.chips{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:5px 15px 16px;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+
+.chips::-webkit-scrollbar{
+ display:none;
+}
+
+.chip{
+ flex-shrink:0;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:#ddd;
+ border-radius:30px;
+ padding:9px 17px;
+ white-space:nowrap;
+ font-size:13px;
+ font-weight:600;
+ transition:all .2s ease;
+}
+
+.chip.active{
+ background:#e50914;
+ border-color:#e50914;
+ color:#fff;
+ box-shadow:0 3px 12px rgba(229,9,20,.25);
+}
+ .page-title{font-size:25px;margin:19px 16px 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5;margin:0 16px 17px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#10131bf5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:6}
 nav button{border:0;background:none;color:#aeb3c0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px}nav button strong{font-size:20px;font-weight:normal}nav button.active{color:white}nav button.active strong{color:var(--red)}
 .panel{margin:15px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.panel h2{margin:0 0 8px}.price{font-size:29px;color:#ff555d;font-weight:800;margin:12px 0}.field{width:100%;padding:13px;background:#0d1017;color:white;border:1px solid var(--line);border-radius:9px;margin:7px 0 13px}
