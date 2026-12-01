@@ -250,6 +250,11 @@ function details(id){
  if(!x) return;
 
  closeSheet();
+ 
+if(activeHls){
+ activeHls.destroy();
+ activeHls=null;
+}
  previousPage = page;
 
  const root = document.getElementById('app');
