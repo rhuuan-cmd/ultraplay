@@ -350,29 +350,89 @@ function details(id){
 
 function togglePlayback(){
  const video=document.getElementById('mainVideo');
+ const status=document.getElementById('videoStatus');
+
  if(!video)return;
- if(video.paused) video.play().catch(()=>{});
- else video.pause();
-        }
+
+ if(video.paused){
+  video.play().then(()=>{
+   if(status) status.textContent='Reproduzindo';
+  }).catch(()=>{
+   if(status) status.textContent='Não foi possível iniciar. Toque em play novamente.';
+  });
+ }else{
+  video.pause();
+  if(status) status.textContent='Pausado';
+ }
+}
     
 
 function toggleFullscreen(){
  const video=document.getElementById('mainVideo');
  if(!video)return;
- if(video.requestFullscreen) video.requestFullscreen();
- else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+
+ if(document.fullscreenElement){
+  document.exitFullscreen();
+  return;
+ }
+
+ if(video.requestFullscreen){
+  video.requestFullscreen().catch(()=>{
+   if(video.webkitEnterFullscreen){
+    video.webkitEnterFullscreen();
+   }
+  });
+ }else if(video.webkitEnterFullscreen){
+  video.webkitEnterFullscreen();
+ }else{
+  alert('Tela cheia não disponível neste navegador.');
+ }
 }
 
 function setVolume(value){
  const video=document.getElementById('mainVideo');
- if(video) video.volume=Number(value);
-}
+ if(!video)return;
 
+ const volume=Math.max(0,Math.min(1,Number(value)));
+
+ video.volume=volume;
+ video.muted=volume===0;
+}
 function exitPlayer(){
+
+ const video=document.getElementById('mainVideo');
+
+ if(video){
+  if(video.currentTime>0 && !video.ended){
+   localStorage.setItem(
+    'up_progress_'+currentDetailId,
+    video.currentTime
+   );
+  }
+
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+ }
+
  if(activeHls){
   activeHls.destroy();
   activeHls=null;
  }
+
+ if(currentDetailId !== null){
+  showDetails(currentDetailId);
+  return;
+ }
+
+ page=previousPage;
+
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+
+ render();
+}
 
  const video=document.getElementById('mainVideo');
  if(video) video.pause();
