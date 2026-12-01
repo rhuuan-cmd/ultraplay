@@ -303,8 +303,35 @@ if(activeHls){
  const progressKey = 'up_progress_' + id;
  let lastSaved = 0;
 
- video.addEventListener('loadedmetadata',()=>{
-  const savedTime = Number(localStorage.getItem(progressKey) || 0);
+ video.addEventListener('error',()=>{
+ const error=video.error;
+
+ if(!error){
+  status.textContent='Não foi possível carregar o vídeo.';
+  return;
+ }
+
+ switch(error.code){
+  case 1:
+   status.textContent='Reprodução interrompida.';
+   break;
+
+  case 2:
+   status.textContent='Falha na conexão. Verifique sua internet.';
+   break;
+
+  case 3:
+   status.textContent='Erro ao decodificar o vídeo.';
+   break;
+
+  case 4:
+   status.textContent='Formato ou endereço de vídeo não suportado.';
+   break;
+
+  default:
+   status.textContent='Ocorreu um erro durante a reprodução.';
+ }
+});
 
   if(savedTime > 0 && savedTime < video.duration - 5){
    video.currentTime = savedTime;
