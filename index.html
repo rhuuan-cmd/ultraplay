@@ -406,40 +406,6 @@ function setVolume(value){
 function exitPlayer(){
 
  const video=document.getElementById('mainVideo');
-
- if(video){
-  if(video.currentTime>0 && !video.ended){
-   localStorage.setItem(
-    'up_progress_'+currentDetailId,
-    video.currentTime
-   );
-  }
-
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
- }
-
- if(activeHls){
-  activeHls.destroy();
-  activeHls=null;
- }
-
- if(currentDetailId !== null){
-  showDetails(currentDetailId);
-  return;
- }
-
- page=previousPage;
-
- document.querySelectorAll('nav button').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===page);
- });
-
- render();
-}
-
- const video=document.getElementById('mainVideo');
  if(video) video.pause();
 
  if(currentDetailId !== null){
@@ -455,7 +421,6 @@ document.querySelectorAll('nav button').forEach(b=>{
 
  render();
 }
-
 function closeSheet(){document.getElementById('overlay').style.display='none'}
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('up_saved',JSON.stringify(saved));render()}
 function showSearch(){document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeSheet()">×</button><h2>Buscar conteúdo</h2><input class="field" id="search" placeholder="Digite um título..." oninput="searchItems(this.value)" autofocus><div id="results"></div>`;document.getElementById('overlay').style.display='flex';setTimeout(()=>document.getElementById('search').focus(),100)}
